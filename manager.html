@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>주소가 바뀌었습니다</title>
+<noscript><meta http-equiv="refresh" content="0; url=https://yangsan-transfer.pages.dev/manager.html"></noscript>
+<style>
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #f4f7f5; color: #1c2b24;
+         font-family: "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; word-break: keep-all; }
+  main { max-width: 560px; padding: 32px 28px; text-align: center; }
+  h1 { font-size: 26px; margin: 0 0 14px; }
+  p { font-size: 17px; line-height: 1.7; margin: 0 0 10px; }
+  a { color: #0b7a55; font-weight: 700; word-break: break-all; }
+</style>
+</head>
+<body>
+<main>
+  <h1>주소가 바뀌었습니다</h1>
+  <p>새 주소로 이동하고 있습니다.</p>
+  <p>넘어가지 않으면 아래 주소를 눌러 주세요.</p>
+  <p><a id="go" href="https://yangsan-transfer.pages.dev/manager.html">https://yangsan-transfer.pages.dev/manager.html</a></p>
+</main>
+<script>
+  // 예전 주소(깃허브 페이지스)로 들어온 사람을 새 사이트의 같은 경로로 넘겨 준다.
+  (function () {
+    var base = 'https://yangsan-transfer.pages.dev';
+    var path = location.pathname.replace(/^\/yangsan_transfer(?=\/|$)/i, '');
+    var home = ['', '/', '/index.html', '/404.html', '/transfer_application.html', '/transfer_application'];
+    if (home.indexOf(path) !== -1) path = '/transfer_application';
+    var target = base + path + location.search + location.hash;
+    var link = document.getElementById('go');
+    link.href = target;
+    link.textContent = base + path;
+    location.replace(target);
+  })();
+</script>
+</body>
+</html>
